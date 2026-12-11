@@ -53,9 +53,222 @@
         "y": 180,
         "wires": [
             [
-                "d561d64fb4460aaa"
+                "d561d64fb4460aaa",
+                "c9155f67ba15f5bf",
+                "89fcd8d074bc1c63",
+                "34c12bb52173a002",
+                "cc2c926bec9f9cd1",
+                "f2eb79d690f964dc"
             ]
         ]
+    },
+    {
+        "id": "c9155f67ba15f5bf",
+        "type": "ui-gauge",
+        "z": "05eae895497f8ca3",
+        "name": "",
+        "group": "f40593802979d7cb",
+        "order": 3,
+        "value": "$round(payload[0] * 100 / 1023)",
+        "valueType": "jsonata",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Desk light level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "%",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 860,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89fcd8d074bc1c63",
+        "type": "ui-text",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Raw light (0–1023)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload[0]",
+        "valueType": "jsonata",
+        "x": 890,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "34c12bb52173a002",
+        "type": "ui-text",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Distance to desk",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload[1] = null ? \"No echo\" : $string(payload[1]) & \" cm\"",
+        "valueType": "jsonata",
+        "x": 910,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "cc2c926bec9f9cd1",
+        "type": "function",
+        "z": "05eae895497f8ca3",
+        "name": "Light percent",
+        "func": "msg.payload = Math.round(msg.payload[0] * 100 / 1023);\nmsg.topic = \"Desk light\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 420,
+        "wires": [
+            [
+                "5e753012fdfd6b74"
+            ]
+        ]
+    },
+    {
+        "id": "5e753012fdfd6b74",
+        "type": "ui-chart",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "name": "",
+        "label": "Desk light history (%)",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 920,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f2eb79d690f964dc",
+        "type": "ui-text",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Desk status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload[1] = null ? \"No distance reading\" : (payload[1] < 60 and payload[0] < 250 ? \"⚠ Too dark – turn on the desk lamp\" : \"No alert\")",
+        "valueType": "jsonata",
+        "x": 910,
+        "y": 540,
+        "wires": []
     },
     {
         "id": "22f4af13e1d407df",
@@ -78,11 +291,104 @@
         "responsetimeout": 10000
     },
     {
-        "id": "8b93796af9d4223e",
+        "id": "f40593802979d7cb",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "3b44aa0a6d125b36",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "3b44aa0a6d125b36",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "38a737b45429645a",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "d9a3833f2c0a87a4",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "38a737b45429645a",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "d9a3833f2c0a87a4",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "7e6034a1d9b9dbd0",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-node-serialport": "2.1.1"
+            "node-red-node-serialport": "2.1.1",
+            "@flowfuse/node-red-dashboard": "1.39.0"
         }
     }
 ]
