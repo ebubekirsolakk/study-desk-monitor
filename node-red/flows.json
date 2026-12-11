@@ -68,7 +68,7 @@
         "z": "05eae895497f8ca3",
         "name": "",
         "group": "f40593802979d7cb",
-        "order": 3,
+        "order": 4,
         "value": "$round(payload[0] * 100 / 1023)",
         "valueType": "jsonata",
         "width": 3,
@@ -121,7 +121,7 @@
         "type": "ui-text",
         "z": "05eae895497f8ca3",
         "group": "f40593802979d7cb",
-        "order": 2,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "",
@@ -145,7 +145,7 @@
         "type": "ui-text",
         "z": "05eae895497f8ca3",
         "group": "f40593802979d7cb",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "name": "",
@@ -180,7 +180,8 @@
         "y": 420,
         "wires": [
             [
-                "5e753012fdfd6b74"
+                "5e753012fdfd6b74",
+                "ea3abc66eea2b1cc"
             ]
         ]
     },
@@ -191,7 +192,7 @@
         "group": "f40593802979d7cb",
         "name": "",
         "label": "Desk light history (%)",
-        "order": 4,
+        "order": 5,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -251,7 +252,7 @@
         "type": "ui-text",
         "z": "05eae895497f8ca3",
         "group": "f40593802979d7cb",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "name": "",
@@ -268,6 +269,75 @@
         "valueType": "jsonata",
         "x": 910,
         "y": 540,
+        "wires": []
+    },
+    {
+        "id": "ea3abc66eea2b1cc",
+        "type": "function",
+        "z": "05eae895497f8ca3",
+        "name": "Last 10 light readings",
+        "func": "const readings = context.get(\"readings\") || [];\nreadings.push(msg.payload);\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\nmsg.payload = readings;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 600,
+        "wires": [
+            [
+                "dcee2f62f6441753",
+                "e7ceb0cec6b5e399"
+            ]
+        ]
+    },
+    {
+        "id": "dcee2f62f6441753",
+        "type": "ui-text",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Average light · last 10 readings",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "$string($round($average(payload), 1)) & \"%\"",
+        "valueType": "jsonata",
+        "x": 950,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "e7ceb0cec6b5e399",
+        "type": "ui-text",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Lowest light · last 10 readings",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "$string($min(payload)) & \"%\"",
+        "valueType": "jsonata",
+        "x": 950,
+        "y": 700,
         "wires": []
     },
     {
@@ -383,7 +453,7 @@
         }
     },
     {
-        "id": "7e6034a1d9b9dbd0",
+        "id": "a53de86d45abdbd7",
         "type": "global-config",
         "env": [],
         "modules": {
