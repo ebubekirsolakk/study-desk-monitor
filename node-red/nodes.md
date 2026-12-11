@@ -1,0 +1,2 @@
+- `node-red-node-serialport` (2.1.1) — reads Arduino measurements over USB.
+- `@flowfuse/node-red-dashboard` (1.39.0) — displays the live dashboard.
