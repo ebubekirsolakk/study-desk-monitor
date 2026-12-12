@@ -1,5 +1,6 @@
 # study-desk-monitor
-An Arduino project that monitors light and distance at a study desk.
+A student can use this Arduino desk monitor to check the light level at their study desk and see how far they are from the sensor. When the student is close to the desk and the light level is low, an LED lights up and the dashboard reminds them to turn on their desk lamp.
+
 ## First light sensor test
 
 I connected a photoresistor and a 10 kΩ resistor to my Arduino Uno and read the values on pin A0.
