@@ -1,6 +1,10 @@
 # study-desk-monitor
 A student can use this Arduino desk monitor to check the light level at their study desk and see how far they are from the sensor. When the student is close to the desk and the light level is low, an LED lights up and the dashboard reminds them to turn on their desk lamp.
 
+## How the light reading works
+
+The Arduino reads the light sensor on pin A0 and gives a raw value between 0 and 1023. The dashboard divides this value by 1023, multiplies it by 100 and rounds the result. For example, a raw reading of 252 appears as 25%. A higher percentage means more light is reaching the sensor.
+
 ## First light sensor test
 
 I connected a photoresistor and a 10 kΩ resistor to my Arduino Uno and read the values on pin A0.
