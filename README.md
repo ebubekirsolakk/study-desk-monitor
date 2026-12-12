@@ -5,6 +5,13 @@ A student can use this Arduino desk monitor to check the light level at their st
 
 The Arduino reads the light sensor on pin A0 and gives a raw value between 0 and 1023. The dashboard divides this value by 1023, multiplies it by 100 and rounds the result. For example, a raw reading of 252 appears as 25%. A higher percentage means more light is reaching the sensor.
 
+## Live statistics
+
+Node-RED uses the last 10 light readings to calculate two statistics:
+
+- The average shows the general light level at the desk. A brief shadow has less effect on the average than on a single reading.
+- The minimum shows the lowest light level during those 10 readings. It helps the student notice a short drop in light, even after the room gets brighter again.
+  
 ## First light sensor test
 
 I connected a photoresistor and a 10 kΩ resistor to my Arduino Uno and read the values on pin A0.
