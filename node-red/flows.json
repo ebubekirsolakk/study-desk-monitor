@@ -30,7 +30,8 @@
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 820,
@@ -265,7 +266,7 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "payload[1] = null ? \"No distance reading\" : (payload[1] < 60 and payload[0] < 250 ? \"⚠ Too dark – turn on the desk lamp\" : \"No alert\")",
+        "value": "payload[1] = null ? \"No distance reading\" : (payload[1] < 60 and payload[0] < 350 ? \"⚠ Too dark – turn on the desk lamp\" : \"No alert\")",
         "valueType": "jsonata",
         "x": 910,
         "y": 540,
@@ -453,7 +454,7 @@
         }
     },
     {
-        "id": "a53de86d45abdbd7",
+        "id": "5ea92a8d65b0034c",
         "type": "global-config",
         "env": [],
         "modules": {
