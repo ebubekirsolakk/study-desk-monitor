@@ -38,3 +38,12 @@ I connected a photoresistor and a 10 kΩ resistor to my Arduino Uno and read the
 At first, the reading stayed at 1023 even when I covered the sensor. I found that the ground wire was in row 15 instead of row 16. After I moved it, the readings changed with the light.
 
 On my laptop, sensor readings arrived in batches with Node.js 26. The Arduino Serial Monitor showed regular readings. Running the same Node-RED flow with Node.js 24 fixed the delay. I start it with npx --yes --package=node@24 -c "node-red".
+
+## How to run the project
+
+1. Connect the Arduino Uno to the laptop with the USB cable.
+2. Open `arduino/DistanceTest/DistanceTest.ino` in the Arduino IDE. Select Arduino Uno and the correct port. On my laptop, the port is `COM3`. Upload the sketch and close the Serial Monitor so Node-RED can use the port.
+3. On my laptop, I start Node-RED with Node.js 24 by running `npx --yes --package=node@24 -c "node-red"` in a terminal.
+4. Open `http://127.0.0.1:1880` in a browser. For a first-time setup, install `node-red-node-serialport` and `@flowfuse/node-red-dashboard` from Manage palette, then import `node-red/flows.json`.
+5. Check that the serial input uses the Arduino port at 9600 baud, then click Deploy.
+6. Open the dashboard. Cover the light sensor with your hand and check that the light percentage drops. Move your hand in front of the ultrasonic sensor and check that the distance changes.
