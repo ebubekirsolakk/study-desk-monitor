@@ -35,9 +35,19 @@ I connected a photoresistor and a 10 kΩ resistor to my Arduino Uno and read the
 | Normal room light | 300–400 |
 | Phone flashlight | 700–800 |
 
+## Process and reflection
+
+My plan was to test the sensors separately, then connect them to a live dashboard. I started by testing the light sensor with my hand and my phone flashlight. Later, I added the distance sensor so the system could tell when someone was at the desk.
+
 At first, the reading stayed at 1023 even when I covered the sensor. I found that the ground wire was in row 15 instead of row 16. After I moved it, the readings changed with the light.
 
 On my laptop, sensor readings arrived in batches with Node.js 26. The Arduino Serial Monitor showed regular readings. Running the same Node-RED flow with Node.js 24 fixed the delay. I start it with npx --yes --package=node@24 -c "node-red".
+
+If I built this again, I would leave more space around the light sensor so I could cover it during tests without moving the wires.
+
+## Tools I used
+
+I used the Arduino IDE to write and test the sketch, Node-RED to build the dashboard, and Tinkercad to draw the wiring diagram. I used ChatGPT for step-by-step explanations, troubleshooting and help writing the README in English.
 
 ## How to run the project
 
