@@ -5,7 +5,7 @@ A student can use this Arduino desk monitor to check the light level at their st
 
 - [x] The monitor helps a student notice when their desk is too dark while they are sitting there.
 - [x] A photoresistor measures light, and an ultrasonic sensor measures distance.
-- [x] The built-in LED turns on when the distance is below 60 cm and the raw light reading is below 250.
+- [x] The built-in LED turns on when the distance is below 60 cm and the raw light reading is below 350.
 - [x] The Arduino sends both readings to Node-RED over USB.
 - [x] Node-RED checks the format of each message and ignores malformed messages.
 - [x] The dashboard shows live light and distance readings, a light gauge and a light history chart.
