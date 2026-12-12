@@ -32,8 +32,8 @@ void updateWarningLed(int lightRaw, unsigned long echoTime) {
   // A zero echo time means the sensor received no echo.
   bool atDesk = echoTime > 0 && (echoTime / 58.0) < 60;
 
-  // Covered readings were 100–200 and normal desk readings were 300–400.
-  if (atDesk && lightRaw < 250) {
+  // Covered readings were 100–200 and normal desk readings were 400–450.
+  if (atDesk && lightRaw < 350) {
     digitalWrite(LED_BUILTIN, HIGH);
   } else {
     digitalWrite(LED_BUILTIN, LOW);
