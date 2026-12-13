@@ -1,5 +1,6 @@
 int lightThreshold = 350;
 int deskDistanceCm = 60;
+bool studyMode = true;
 void setup() {
   pinMode(9, OUTPUT);
   pinMode(10, INPUT);
@@ -8,7 +9,17 @@ void setup() {
 }
 
 void loop() {
-    readSerialCommands();
+  readSerialCommands();
+    int joystickX = analogRead(A1);
+
+if (joystickX < 200) {
+  studyMode = false;
+} else if (joystickX > 800) {
+  studyMode = true;
+}
+
+Serial.println(studyMode ? "mode=study" : "mode=break");
+Serial.println(analogRead(A1));
   unsigned long echoTime = readEchoTime();
   int lightRaw = analogRead(A0);
   Serial.print("light=");
@@ -36,7 +47,7 @@ void updateWarningLed(int lightRaw, unsigned long echoTime) {
   bool atDesk = echoTime > 0 && (echoTime / 58.0) < deskDistanceCm;
 
   // Covered readings were 100–200 and normal desk readings were 400–450.
-  if (atDesk && lightRaw < lightThreshold) {
+  if (studyMode && atDesk && lightRaw < lightThreshold) {
     digitalWrite(LED_BUILTIN, HIGH);
   } else {
     digitalWrite(LED_BUILTIN, LOW);
