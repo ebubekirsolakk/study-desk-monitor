@@ -1,4 +1,5 @@
 int lightThreshold = 350;
+int deskDistanceCm = 60;
 void setup() {
   pinMode(9, OUTPUT);
   pinMode(10, INPUT);
@@ -32,7 +33,7 @@ unsigned long readEchoTime() {
 }
 void updateWarningLed(int lightRaw, unsigned long echoTime) {
   // A zero echo time means the sensor received no echo.
-  bool atDesk = echoTime > 0 && (echoTime / 58.0) < 60;
+  bool atDesk = echoTime > 0 && (echoTime / 58.0) < deskDistanceCm;
 
   // Covered readings were 100–200 and normal desk readings were 400–450.
   if (atDesk && lightRaw < lightThreshold) {
@@ -41,8 +42,10 @@ void updateWarningLed(int lightRaw, unsigned long echoTime) {
     digitalWrite(LED_BUILTIN, LOW);
   }
 }
-void applyLightCommand(const String& command) {
-  if (!command.startsWith("L=")) return;
+void applyThresholdCommand(const String& command) {
+  bool isLight = command.startsWith("L=");
+bool isDistance = command.startsWith("D=");
+if (!isLight && !isDistance) return;
 
   String digits = command.substring(2);
   if (digits.length() == 0 || digits.length() > 4) return;
@@ -51,9 +54,12 @@ void applyLightCommand(const String& command) {
     if (c < '0' || c > '9') return;
   }
 
-  int newThreshold = digits.toInt();
-  if (newThreshold <= 1023) {
+   int newThreshold = digits.toInt();
+
+  if (isLight && newThreshold <= 1023) {
     lightThreshold = newThreshold;
+  } else if (isDistance && newThreshold >= 10 && newThreshold <= 150) {
+    deskDistanceCm = newThreshold;
   }
 }
 void readSerialCommands() {
@@ -63,7 +69,7 @@ void readSerialCommands() {
     char c = Serial.read();
 
     if (c == '\n' || c == '\r') {
-      applyLightCommand(command);
+      applyThresholdCommand(command);
       command = "";
     } else if (command.length() < 7) {
       command += c;
