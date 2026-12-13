@@ -9,6 +9,19 @@ In Study mode, the LED turns on when I am close to the desk and the light level 
 
 ![Wiring diagram with the joystick](docs/wiring-diagram-tier2.png)
 
+## Tier 1 checklist
+
+- [x] The monitor helps a student notice when their desk is too dark while they are sitting there.
+- [x] A photoresistor measures light, and an ultrasonic sensor measures distance.
+- [x] The built-in LED turns on when the distance is below 60 cm and the raw light reading is below 350.
+- [x] The Arduino sends both readings to Node-RED over USB.
+- [x] Node-RED checks the format of each message and ignores malformed messages.
+- [x] The dashboard shows live light and distance readings, a light gauge and a light history chart.
+- [x] Node-RED calculates the average and minimum of the last 10 light readings.
+- [x] The dashboard warns the student when the desk is occupied and too dark.
+- [x] The dashboard shows the raw light reading and its percentage. The conversion is explained below.
+- [x] The Arduino sketch uses separate functions for the distance measurement and the warning LED, with comments explaining the logic.
+
 ## Tier 2 checklist
 
 - [x] Three input components: a photoresistor, an ultrasonic sensor and a joystick.
