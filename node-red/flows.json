@@ -43,7 +43,7 @@
         "type": "function",
         "z": "05eae895497f8ca3",
         "name": "Parse sensor readings",
-        "func": "const line = msg.payload.trim();\nmsg.payload = line.split(\", \");\nconst lightMatch = /^light=(\\d+)$/.exec(msg.payload[0]);\nif (!lightMatch) return null;\n\nmsg.payload[0] = Number(lightMatch[1]);\nif (msg.payload.length !== 2 || msg.payload[0] > 1023) return null;\n\nif (msg.payload[1] === \"distance=No echo\") {\n    msg.payload[1] = null;\n} else {\n    const distanceMatch = /^distance=(\\d{1,3}\\.\\d) cm$/.exec(msg.payload[1]);\n    if (!distanceMatch) return null;\n    msg.payload[1] = Number(distanceMatch[1]);\n}\nmsg.lightThreshold = flow.get(\"lightThreshold\") ?? 350;\nmsg.deskDistanceCm = flow.get(\"deskDistanceCm\") ?? 60;\nreturn msg;",
+        "func": "const line = msg.payload.trim();\nif (line === \"mode=study\" || line === \"mode=break\") {\n    context.set(\"deskMode\", line.substring(5));\n    return null;\n}\nmsg.payload = line.split(\", \");\nconst lightMatch = /^light=(\\d+)$/.exec(msg.payload[0]);\nif (!lightMatch) return null;\n\nmsg.payload[0] = Number(lightMatch[1]);\nif (msg.payload.length !== 2 || msg.payload[0] > 1023) return null;\n\nif (msg.payload[1] === \"distance=No echo\") {\n    msg.payload[1] = null;\n} else {\n    const distanceMatch = /^distance=(\\d{1,3}\\.\\d) cm$/.exec(msg.payload[1]);\n    if (!distanceMatch) return null;\n    msg.payload[1] = Number(distanceMatch[1]);\n}\nmsg.lightThreshold = flow.get(\"lightThreshold\") ?? 350;\nmsg.deskDistanceCm = flow.get(\"deskDistanceCm\") ?? 60;\nmsg.deskMode = context.get(\"deskMode\") ?? \"unknown\";\nmsg.warningActive = msg.deskMode === \"study\"\n    && msg.payload[1] !== null\n    && msg.payload[1] < msg.deskDistanceCm\n    && msg.payload[0] < msg.lightThreshold;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -59,7 +59,8 @@
                 "89fcd8d074bc1c63",
                 "34c12bb52173a002",
                 "cc2c926bec9f9cd1",
-                "f2eb79d690f964dc"
+                "f2eb79d690f964dc",
+                "785a0be31f4fd728"
             ]
         ]
     },
@@ -266,7 +267,7 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "payload[1] = null ? \"No distance reading\" : (payload[1] < deskDistanceCm and payload[0] < lightThreshold ? \"⚠ Too dark – turn on the desk lamp\" : \"No alert\")",
+        "value": "deskMode = \"break\" ? \"Break mode\" : deskMode = \"unknown\" ? \"Waiting for joystick mode\" : payload[1] = null ? \"No distance reading\" : (payload[1] < deskDistanceCm and payload[0] < lightThreshold ? \"⚠ Too dark – turn on the desk lamp\" : \"Study mode – no alert\")",
         "valueType": "jsonata",
         "x": 910,
         "y": 540,
@@ -277,7 +278,7 @@
         "type": "function",
         "z": "05eae895497f8ca3",
         "name": "Last 10 light readings",
-        "func": "const readings = context.get(\"readings\") || [];\nreadings.push(msg.payload);\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\nmsg.payload = readings;\nreturn msg;",
+        "func": "if (msg.payload === \"resetStats\") {\n    context.set(\"readings\", []);\n    context.set(\"warningCount\", 0);\n    return null;\n}\nconst readings = context.get(\"readings\") || [];\nreadings.push(msg.payload);\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\nlet warningCount = context.get(\"warningCount\") || 0;\nconst wasActive = context.get(\"wasActive\") || false;\n\nif (msg.warningActive && !wasActive) {\n    warningCount++;\n}\n\ncontext.set(\"wasActive\", msg.warningActive);\ncontext.set(\"warningCount\", warningCount);\nmsg.warningCount = warningCount;\nmsg.payload = readings;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -289,7 +290,8 @@
         "wires": [
             [
                 "dcee2f62f6441753",
-                "e7ceb0cec6b5e399"
+                "e7ceb0cec6b5e399",
+                "31a077e87ea08f9c"
             ]
         ]
     },
@@ -345,7 +347,7 @@
         "id": "03303ffd80776fcc",
         "type": "ui-slider",
         "z": "05eae895497f8ca3",
-        "group": "f40593802979d7cb",
+        "group": "1e1cd2eb26540b21",
         "name": "",
         "label": "Light warning threshold",
         "tooltip": "",
@@ -427,7 +429,7 @@
         "id": "24f98cf4eb9c9c51",
         "type": "ui-slider",
         "z": "05eae895497f8ca3",
-        "group": "f40593802979d7cb",
+        "group": "1e1cd2eb26540b21",
         "name": "",
         "label": "Desk distance threshold (cm)",
         "tooltip": "",
@@ -479,6 +481,94 @@
         ]
     },
     {
+        "id": "31a077e87ea08f9c",
+        "type": "ui-text",
+        "z": "05eae895497f8ca3",
+        "group": "1e1cd2eb26540b21",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Low-light warnings",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "warningCount",
+        "valueType": "msg",
+        "x": 910,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "acd4986032877a7a",
+        "type": "ui-button",
+        "z": "05eae895497f8ca3",
+        "group": "1e1cd2eb26540b21",
+        "name": "",
+        "label": "Reset statistics",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "resetStats",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 560,
+        "y": 600,
+        "wires": [
+            [
+                "ea3abc66eea2b1cc"
+            ]
+        ]
+    },
+    {
+        "id": "785a0be31f4fd728",
+        "type": "ui-template",
+        "z": "05eae895497f8ca3",
+        "group": "f40593802979d7cb",
+        "page": "",
+        "ui": "",
+        "name": "Desk status card",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"desk-card\" :class=\"{ 'desk-card-alert': msg?.warningActive }\">\n    <strong v-if=\"msg?.deskMode === 'break'\">Break mode</strong>\n    <strong v-else-if=\"msg?.deskMode !== 'study'\">Waiting for joystick mode</strong>\n    <strong v-else-if=\"msg?.payload?.[1] == null\">No distance reading</strong>\n    <strong v-else-if=\"msg.warningActive\">Too dark – turn on the desk lamp</strong>\n    <strong v-else>Study mode – no alert</strong>\n\n    <small v-if=\"msg?.lightThreshold != null\">\n      Light threshold: {{ msg.lightThreshold }} / 1023 ·\n      Desk distance limit: {{ msg.deskDistanceCm }} cm\n    </small>\n  </div>\n</template>\n\n<style>\n.desk-card {\n  display: grid;\n  gap: 6px;\n  padding: 12px;\n  border-left: 5px solid #28756a;\n  border-radius: 6px;\n  background: #e8f4f1;\n  color: #173c36;\n}\n.desk-card-alert {\n  border-color: #b45309;\n  background: #fff1d6;\n  color: #623409;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 590,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "22f4af13e1d407df",
         "type": "serial-port",
         "name": "",
@@ -509,6 +599,22 @@
         "className": "",
         "visible": true,
         "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1e1cd2eb26540b21",
+        "type": "ui-group",
+        "name": "Warning settings",
+        "page": "37b1336f731af0df",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
         "tab": ""
@@ -547,6 +653,44 @@
         "tabs": [],
         "untabbedGroups": "tabs",
         "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "37b1336f731af0df",
+        "type": "ui-page",
+        "name": "Settings & Statistics",
+        "ui": "38a737b45429645a",
+        "path": "/settings",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "d9a3833f2c0a87a4",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": -1,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -591,7 +735,7 @@
         }
     },
     {
-        "id": "472f2894f2af0378",
+        "id": "509cf715e6782c20",
         "type": "global-config",
         "env": [],
         "modules": {
