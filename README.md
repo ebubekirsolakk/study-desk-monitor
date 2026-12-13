@@ -64,3 +64,7 @@ I used the Arduino IDE to write and test the sketch, Node-RED to build the dashb
 4. Open `http://127.0.0.1:1880` in a browser. For a first-time setup, install `node-red-node-serialport` and `@flowfuse/node-red-dashboard` from Manage palette, then import `node-red/flows.json`.
 5. Check that the serial input uses the Arduino port at 9600 baud, then click Deploy.
 6. Open the dashboard. Cover the light sensor with your hand and check that the light percentage drops. Move your hand in front of the ultrasonic sensor and check that the distance changes.
+7. Move the joystick to the left to activate Break mode or to the right to activate Study mode.
+8. Open the Settings page and adjust the light threshold and distance limit using the sliders.
+9. In Study mode, cover the light sensor while sitting close to the desk to test the LED and dashboard warning. Switch to Break mode and check that the LED turns off.
+10. Check the warning counter and use the reset button to reset it.
