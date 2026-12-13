@@ -1,6 +1,14 @@
 # study-desk-monitor
 A student can use this Arduino desk monitor to check the light level at their study desk and see how far they are from the sensor. When the student is close to the desk and the light level is low, an LED lights up and the dashboard reminds them to turn on their desk lamp.
 
+## Tier 2 features
+
+I added a joystick so I can switch modes while sitting at my desk. Moving it left selects Break mode. Moving it right selects Study mode. When I release the joystick, the selected mode stays active.
+
+In Study mode, the LED turns on when I am close to the desk and the light level is below the warning threshold. In Break mode, the LED stays off. On the Settings page, I can adjust both the light threshold and the distance limit. Node-RED sends these settings to the Arduino over USB.
+
+![Wiring diagram with the joystick](docs/wiring-diagram-tier2.png)
+
 ## Tier 1 checklist
 
 - [x] The monitor helps a student notice when their desk is too dark while they are sitting there.
