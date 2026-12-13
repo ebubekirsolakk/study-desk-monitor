@@ -87,19 +87,19 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
+                "color": "#ea5353",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "4",
+                "from": "25",
                 "color": "#ffc800",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "7",
-                "color": "#ea5353",
+                "from": "35",
+                "color": "#5cd65c",
                 "text": "",
                 "textType": "label"
             }
@@ -591,14 +591,15 @@
     {
         "id": "f40593802979d7cb",
         "type": "ui-group",
-        "name": "Group 1",
+        "name": "Live Monitor",
         "page": "3b44aa0a6d125b36",
         "width": 6,
         "height": 1,
         "order": 1,
+        "showTitle": true,
         "className": "",
-        "visible": true,
-        "disabled": false,
+        "visible": "true",
+        "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
         "tab": ""
@@ -622,7 +623,7 @@
     {
         "id": "3b44aa0a6d125b36",
         "type": "ui-page",
-        "name": "Page 1",
+        "name": "Study Desk Monitor",
         "ui": "38a737b45429645a",
         "path": "/page1",
         "icon": "home",
@@ -631,23 +632,23 @@
         "breakpoints": [
             {
                 "name": "Default",
-                "px": 0,
-                "cols": 3
+                "px": "0",
+                "cols": "3"
             },
             {
                 "name": "Tablet",
-                "px": 576,
-                "cols": 6
+                "px": "576",
+                "cols": "6"
             },
             {
                 "name": "Small Desktop",
-                "px": 768,
-                "cols": 9
+                "px": "768",
+                "cols": "9"
             },
             {
                 "name": "Desktop",
-                "px": 1024,
-                "cols": 12
+                "px": "1024",
+                "cols": "12"
             }
         ],
         "tabs": [],
@@ -735,7 +736,7 @@
         }
     },
     {
-        "id": "509cf715e6782c20",
+        "id": "b4a92995f4dc1320",
         "type": "global-config",
         "env": [],
         "modules": {
