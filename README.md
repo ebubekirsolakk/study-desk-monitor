@@ -25,12 +25,34 @@ In Study mode, the LED turns on when I am close to the desk and the light level 
 
 The Arduino reads the light sensor on pin A0 and gives a raw value between 0 and 1023. The dashboard divides this value by 1023, multiplies it by 100 and rounds the result. For example, a raw reading of 252 appears as 25%. A higher percentage means more light is reaching the sensor.
 
+## Serial communication
+
+The Arduino and Node-RED communicate over USB at 9600 baud.
+
+Arduino sends messages such as:
+
+- `light=447, distance=60.5 cm`
+- `mode=study`
+- `mode=break`
+
+Node-RED uses regular expressions to validate sensor readings and ignores invalid messages.
+
+The dashboard sends commands back to the Arduino:
+
+- `L=350` sets the light warning threshold.
+- `D=60` sets the desk distance threshold.
+
+The Arduino validates these commands before applying the new settings.
+
 ## Live statistics
 
-Node-RED uses the last 10 light readings to calculate two statistics:
+Node-RED calculates three live statistics:
 
-- The average shows the general light level at the desk. A brief shadow has less effect on the average than on a single reading.
-- The minimum shows the lowest light level during those 10 readings. It helps the student notice a short drop in light, even after the room gets brighter again.
+- **Moving average:** The average of the last 10 light readings shows the general light level at the desk and reduces the effect of brief shadows.
+- **Minimum:** The lowest value of the last 10 readings helps the student notice short drops in light.
+- **Warning counter:** Counts how many times a new low-light warning occurs during Study mode. This helps the student understand how often their study environment becomes too dark.
+
+The Reset statistics button clears the warning counter and the stored light readings.
   
 ## First light sensor test
 
