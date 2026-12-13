@@ -30,7 +30,7 @@ In Study mode, the LED turns on when I am close to the desk and the light level 
 - [x] Adjustable light and distance thresholds from the Settings page.
 - [x] Moving average and warning event counter for richer live statistics.
 - [x] A reset button to reset the warning counter.
-- [x] Two dashboard pages: Main and Settings.
+- [x] Two dashboard pages: Study Desk Monitor and Settings & Statistics.
 - [x] Custom HTML/CSS styling using a template node.
 - [x] Study and Break modes controlled by the joystick.
 
